@@ -7,5 +7,5 @@ Gopusher Comet 是一个支持分布式部署的通用长连接接入层服务�
 ## 开发指南 Develop guide
 
 * 中文文档 见右侧 ***开发指南*** 部分。
-* English Document see the ***Develope Guide*** on the right.
+* English Document see the ***Develop Guide*** on the right.
 
