@@ -11,6 +11,6 @@
 ## 其它 Other
 
 * [时序图](https://github.com/Gopusher/comet/wiki/timing-diagram)
-
 * FAQ
+* [Todo](https://github.com/Gopusher/comet/wiki/todo)
 

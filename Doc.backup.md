@@ -141,13 +141,3 @@
      [参考](https://github.com/Gopusher/message/blob/master/ctx_base/Service/Im/Child/JsonRPC.php)
 
 以上所有的接口都可以参考 [这个文件](https://github.com/Gopusher/message/blob/95a6a8839403cb00996e7e634b97f471d4e4dca3/ctx_base/Service/Im/Ctx.php) 实现.
-
-## TODO 
-
-* 增加 kick client 的功能
-* 增加对客户端连接超时的控制处理
-* 增加信号接管服务的平滑重启和关闭
-* 增加 rpc 方法获取服务 status
-* 增加服务负载自检，过载则回调路由服务停止对当前机器的服务下发，防止更多的客户端连接
-* 完善通信协议文档
-* 增加对tcp协议接入的支持
