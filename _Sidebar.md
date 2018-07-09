@@ -8,5 +8,9 @@
 * [Service Notification](https://github.com/Gopusher/comet/wiki/notification-en)
 * [Service Interface](https://github.com/Gopusher/comet/wiki/api-en)
 
-## 常见问题 FAQ
+## 其它 Other
+
+* [时序图](https://github.com/Gopusher/comet/wiki/timing-diagram)
+
+* FAQ
 
