@@ -1,4 +1,4 @@
-## 开发者指南
+## 开发指南
 
 * [服务通知](https://github.com/Gopusher/comet/wiki/notification-zh)
 * [服务接口](https://github.com/Gopusher/comet/wiki/api-zh)
