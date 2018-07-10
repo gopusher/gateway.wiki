@@ -1,13 +1,3 @@
-# Comet 接入层
-
-> 支持包括 TCP、WebSocket 等多种通信协议接入，支持包括 Json、Redis 等多种消息协议
-
-## 时序图 
-
-> 推送逻辑服务器(message 服务) 是提供路由服务和业务逻辑服务等，需要由业务方自己实现([参考](https://github.com/Gopusher/message)).
-
-## 推送逻辑服务器(message server) 开发
-
 * Api 相关
 
   > message服务需要提供api，供 monitor 服务 和 comet服务 回调
@@ -141,3 +131,4 @@
      [参考](https://github.com/Gopusher/message/blob/master/ctx_base/Service/Im/Child/JsonRPC.php)
 
 以上所有的接口都可以参考 [这个文件](https://github.com/Gopusher/message/blob/95a6a8839403cb00996e7e634b97f471d4e4dca3/ctx_base/Service/Im/Ctx.php) 实现.
+
