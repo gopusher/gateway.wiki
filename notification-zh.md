@@ -93,7 +93,7 @@ $cometAdrr = 'ws://comet.demo.com:8900';
 $t = rawurlencode(json_encode([
     'conn_id'   => $connId, //string 分配给client唯一的接入id，如 uid + '平台' + uniqid()等.
     'token'     => $token, //string 需要校验的token值
-    'info'      => $clientInfo, // string 自定义client相关信息 clientInfo ，在后续客户端连接成功后上线回调和下线回调中原样传递 //client 其他可携带信息 string 类型 clientInfo
+    'info'      => $clientInfo, // string 自定义client相关信息 clientInfo ，在后续客户端连接成功后上线回调和下线回调中原样传递
 ]));
 
 $url = sprintf('%s/ws?t=%s', $cometAdrr, $t);
@@ -112,7 +112,7 @@ Comet 服务下发的通知主要包括三种：
     "args": [
         ConnId, //string ConnId
         Token, //string token
-        ClientInfo, //string 自定义client相关信息，在后续客户端连接成功后上线通知和下线通知中原样传递
+        ClientInfo, //string 自定义的client相关信息
         cometRpcAddr //string client连接的comet服务rpc的地址,如 192.168.3.165:8901，方便应用服务在自定义负载均衡时候进行校验是否连接到了指定的comet服务上。
     ]
 }
@@ -135,7 +135,7 @@ Comet 服务下发的通知主要包括三种：
 
 ### 客户端上线通知
 
-当客户端上线的时候，Comet Monitor会通知应用服务有客户端连接到Comet服务，上线成功。
+当客户端上线的时候，Comet 会通知应用服务有客户端连接到Comet服务，上线成功。
 
 ```
 {
@@ -150,6 +150,8 @@ Comet 服务下发的通知主要包括三种：
 ```
 
 ### 客户端下线通知
+
+当客户端下线的时候，Comet 会通知应用服务有客户端从Comet服务下线成功。
 
 ```
 {
