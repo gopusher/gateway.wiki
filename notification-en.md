@@ -42,11 +42,11 @@ if (isset($_SERVER['HTTP_USER_AGENT']) &&
 }
 ```
 
-##Comet Monitor Notifications
+## Comet Monitor Notifications
 
 The Comet Monitor service mainly monitors the running of the Comet service. The notifications include two types:
 
-###Comet Service Online Notification
+### Comet Service Online Notification
 
 In the following two cases, Comet Monitor will notify the application that Comet Service having came online.
 
@@ -83,7 +83,7 @@ When the Comet Service go offline, Comet Monitor will notify the application ser
 
 Comet Monitor Service doesn't care about the return value of the application service, as it is successfully processed.
 
-##Comet Service Notifications
+## Comet Service Notifications
 
 Comet Service acts as the access layer for long connections, handing all long connections. Before the client connects to the Comet Service, you need to apply connection token to the application service. So that when the client connects to the Comet service check  the token is correct. The websocket url format generation rule for the client and the Comet service is as follows:
 
