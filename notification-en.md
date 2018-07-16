@@ -85,18 +85,15 @@ Comet Monitor Service doesn't care about the return value of the application ser
 
 ## Comet Service Notifications
 
-Comet Service acts as the access layer for long connections, handing all long connections. Before the client connects to the Comet Service, you need to apply connection token to the application service. So that when the client connects to the Comet service check  the token is correct. The websocket url format generation rule for the client and the Comet service is as follows:
+Comet Service acts as the access layer for long connections, handing all long connections. Before the client connects to the Comet Service, you need to apply connection token to the application service. So that when the client connects to the Comet service check  the token is correct. The websocket url format generation rule for the client to connect with the Comet service is `{protocol}:://{cometRpcAddr}/ws?c={connId}&t={token}&i={clientInfo}`, for example: `ws://comet.demo.com:8900/ ws?c=conn-id-123&t=token-abc&i=client-info-xx`, PHP code like:
 
 ```
-$cometAdrr = 'ws://comet.demo.com:8900';
-
-$t = rawurlencode(json_encode([
-    'conn_id'   => $connId, //string, the unique id assigned to the client, such as uid + platform(pc/mobile) + uniqid
-    'token'     => $token, //string, token
-    'info'      => $clientInfo, // string, custom client related information, it will be passed when client online or offline
-]));
-
-$url = sprintf('%s/ws?t=%s', $cometAdrr, $t);
+/**
+ * @var $connId, string, the unique id assigned to the client, such as uid + platform(pc/mobile) + uniqid
+ * @var $token, string, token
+ * @var $clientInfo, string, custom client related information, it will be passed when client online or offline
+ */
+$url = sprintf('ws://comet.demo.com:8900/ws?c=%s&t=%s&i=%s', $connId, $token, $clientInfo);
 ```
 
 Comet Service Notifications include two types:

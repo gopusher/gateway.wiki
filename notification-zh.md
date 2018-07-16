@@ -85,18 +85,15 @@ Comet Monitor 服务不关心应用服务的返回值，当做成功处理。
 
 ##Comet 服务通知
 
-Comet 服务作为长连接的接入层，接管所有的长连接。客户端跟Comet服务进行连接之前需要先到应用服务申请连接的token，方便后续客户端连接Comet服务的时候进行token校验以确定连接合法，客户端与Comet服务连接的url格式生成规则如下：
+Comet 服务作为长连接的接入层，接管所有的长连接。客户端跟Comet服务进行连接之前需要先到应用服务申请连接的token，方便后续客户端连接Comet服务的时候进行token校验以确定连接合法，客户端与Comet服务连接的url格式生成规则为 `{协议}://{cometRpcAddr}/ws?c={connId}&t={token}&i={clientInfo}`,如:`ws://comet.demo.com:8900/ws?c=conn-id-123&t=token-abc&i=client-info-xx`, PHP参考如下：
 
 ```
-$cometAdrr = 'ws://comet.demo.com:8900';
-
-$t = rawurlencode(json_encode([
-    'conn_id'   => $connId, //string 分配给client唯一的接入id，如 uid + '平台' + uniqid()等.
-    'token'     => $token, //string 需要校验的token值
-    'info'      => $clientInfo, // string 自定义client相关信息 clientInfo ，在后续客户端连接成功后上线回调和下线回调中原样传递
-]));
-
-$url = sprintf('%s/ws?t=%s', $cometAdrr, $t);
+/**
+ * @var $connId, string 分配给client唯一的接入id，如 uid + '平台' + uniqid()等.
+ * @var $token, string 需要校验的token值
+ * @var $clientInfo, string 自定义client相关信息 clientInfo ，在后续客户端连接成功后上线回调和下线回调中原样传递
+ */
+$url = sprintf('ws://comet.demo.com:8900/ws?c=%s&t=%s&i=%s', $connId, $token, $clientInfo);
 ```
 
 Comet 服务下发的通知主要包括三种：
