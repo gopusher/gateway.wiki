@@ -42,11 +42,11 @@ if (isset($_SERVER['HTTP_USER_AGENT']) &&
 }
 ```
 
-##Comet Monitor服务通知
+## Comet Monitor服务通知
 
 Comet Monitor 服务主要是是监视 Comet 服务运行情况，下发的通知主要包括两种：
 
-###Comet 服务上线通知
+### Comet 服务上线通知
 
 在以下两种情况的时候，Comet Monitor会通知应用服务Comet上线。
 
@@ -83,7 +83,7 @@ Comet Monitor 服务不关心应用服务的返回值，当做成功处理。
 
 Comet Monitor 服务不关心应用服务的返回值，当做成功处理。
 
-##Comet 服务通知
+## Comet 服务通知
 
 Comet 服务作为长连接的接入层，接管所有的长连接。客户端跟Comet服务进行连接之前需要先到应用服务申请连接的token，方便后续客户端连接Comet服务的时候进行token校验以确定连接合法，客户端与Comet服务连接的url格式生成规则为 `{协议}://{cometRpcAddr}/ws?c={connId}&t={token}&i={clientInfo}`,如:`ws://comet.demo.com:8900/ws?c=conn-id-123&t=token-abc&i=client-info-xx`, PHP参考如下：
 
