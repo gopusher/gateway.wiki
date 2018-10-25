@@ -4,7 +4,7 @@
 - 接管信号，docker-compose 同时 down comet 和 comet monitor 的时候，没有通知服务完下线
 - docker-compose 运行状态下~启动的时候通知了两遍
 - 增加api：单机全员广播，判断指定connId是否连接在机器上
-- 优化：rpc统一更新为基于http的json-rpc 2.0，方便跨语言客户端调用。
+- 优化：rpc统一更新为基于http的json-rpc 2.0，方便跨语言客户端调用，优化响应体json结构
 - 增加服务负载自检，过载则回调路由服务停止对当前机器的服务下发，防止更多的客户端连接（目前可以借助其他外部监控实现）
 - 增加对tcp协议接入的支持
 - etcd增加集群的支持，不采用etcd单点的方式
