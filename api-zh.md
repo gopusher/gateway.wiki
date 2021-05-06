@@ -6,15 +6,4 @@
 
 发送消息给指定的一组客户端连接
 
-PHP参考实现：[example](https://github.com/Gopusher/comet/blob/master/service/client/example.php#L43)
-
-Golang参考实现：[example](https://github.com/Gopusher/comet/blob/master/service/client/example.go#L39)
-
-## 下线客户端接口
-
-让指定的一组客户端连接断开
-
-PHP参考实现：[example](https://github.com/Gopusher/comet/blob/master/service/client/example.php#L57)
-
-Golang参考实现：[example](https://github.com/Gopusher/comet/blob/master/service/client/example.go#L46)
-
+参考实现：[example](https://github.com/gopusher/gateway/tree/master/app/gateway/app/api/client)
